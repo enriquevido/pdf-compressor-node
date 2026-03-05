@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compresion de PDFs con Worker Threads</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <h1>Compresion de PDFs con Worker Threads</h1>
+        <p>
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="field">
+          <label for="fileInput">Selecciona PDFs</label>
+          <input id="fileInput" type="file" accept="application/pdf" multiple />
+        </div>
+
+        <button id="startBtn" class="primary">Subir y procesar</button>
+        <p id="statusMessage" class="status"></p>
+      </section>
+
+      <section class="panel" id="summaryPanel">
+        <h2>Resumen</h2>
+        <div class="summary-grid">
+          <div>
+            <span class="label">Job</span>
+            <span id="jobId">-</span>
+          </div>
+          <div>
+            <span class="label">Estado</span>
+            <span id="jobState">-</span>
+          </div>
+          <div>
+            <span class="label">Modo</span>
+            <span id="jobMode">-</span>
+          </div>
+          <div>
+            <span class="label">Tiempo total</span>
+            <span id="jobTime">-</span>
+          </div>
+          <div>
+            <span class="label">Tamano total</span>
+            <span id="jobSize">-</span>
+          </div>
+          <div>
+            <span class="label">Tamano comprimido</span>
+            <span id="jobCompressed">-</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="filesPanel">
+        <h2>Archivos</h2>
+        <div id="filesList" class="files"></div>
+      </section>
+
+      <section class="panel" id="logPanel">
+        <h2>Logs</h2>
+        <pre id="logArea" class="logs"></pre>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

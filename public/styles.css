@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background: #f5f4f1;
+  color: #1f1f1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f5f4f1 0%, #f0f6ff 100%);
+}
+
+.page {
+  max-width: 980px;
+  margin: 32px auto 64px;
+  padding: 0 20px;
+}
+
+.hero {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(20, 20, 20, 0.08);
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.hero p {
+  margin: 0;
+  color: #4a4a4a;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(20, 20, 20, 0.06);
+}
+
+.field {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label,
+.field span {
+  font-weight: 600;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.primary {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: #1b5f9e;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(27, 95, 158, 0.3);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #1b5f9e;
+}
+
+.status.error {
+  color: #b00020;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.summary-grid .label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b6b6b;
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.file {
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fafafa;
+}
+
+.file-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+}
+
+.file-details {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #4a4a4a;
+}
+
+.file-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b00020;
+}
+
+.progress {
+  margin-top: 10px;
+  width: 100%;
+  height: 10px;
+  background: #e5ecf6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1b5f9e 0%, #49a1ff 100%);
+  width: 0;
+  transition: width 0.2s ease;
+}
+
+.logs {
+  background: #111318;
+  color: #d7d7d7;
+  padding: 16px;
+  border-radius: 10px;
+  min-height: 120px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .file-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
