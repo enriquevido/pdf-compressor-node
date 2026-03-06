@@ -2,12 +2,6 @@ const fileInput = document.getElementById("fileInput");
 const startBtn = document.getElementById("startBtn");
 const statusMessage = document.getElementById("statusMessage");
 
-const jobIdEl = document.getElementById("jobId");
-const jobStateEl = document.getElementById("jobState");
-const jobModeEl = document.getElementById("jobMode");
-const jobTimeEl = document.getElementById("jobTime");
-const jobSizeEl = document.getElementById("jobSize");
-const jobCompressedEl = document.getElementById("jobCompressed");
 const filesList = document.getElementById("filesList");
 const logArea = document.getElementById("logArea");
 
@@ -33,13 +27,6 @@ function formatBytes(bytes) {
 }
 
 function renderStatus(data) {
-  jobIdEl.textContent = data.id || "-";
-  jobStateEl.textContent = data.state || "-";
-  jobModeEl.textContent = data.mode || "-";
-  jobTimeEl.textContent = data.totalMs ? `${data.totalMs} ms` : "-";
-  jobSizeEl.textContent = formatBytes(data.totalOriginalBytes);
-  jobCompressedEl.textContent = formatBytes(data.totalCompressedBytes);
-
   filesList.innerHTML = "";
   data.files.forEach((file) => {
     const item = document.createElement("div");

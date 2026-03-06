@@ -56,6 +56,11 @@ body {
 .field label,
 .field span {
   font-weight: 600;
+  font-size: 24px;
+}
+
+.field input {
+  font-size: 18px;
 }
 
 .radio {
@@ -71,7 +76,7 @@ body {
   padding: 12px 18px;
   background: #1b5f9e;
   color: #fff;
-  font-size: 16px;
+  font-size: 20px;
   cursor: pointer;
   box-shadow: 0 6px 14px rgba(27, 95, 158, 0.3);
 }
@@ -89,20 +94,6 @@ body {
 
 .status.error {
   color: #b00020;
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-}
-
-.summary-grid .label {
-  display: block;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #6b6b6b;
 }
 
 .files {

@@ -6,7 +6,7 @@ const crypto = require("node:crypto");
 const { Worker } = require("node:worker_threads");
 const { URL } = require("node:url");
 
-const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
+const PORT = process.env.PORT ? Number(process.env.PORT) : 4000;
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
 const UPLOAD_DIR = path.join(__dirname, "uploads");
 const OUTPUT_DIR = path.join(__dirname, "output");
@@ -191,7 +191,7 @@ function runWorker(job, file, workerId) {
     file.progress = 0;
     file.workerId = workerId;
 
-    const worker = new Worker(path.join(__dirname, "worker.js"), {
+  const worker = new Worker(path.join(__dirname, "worker.js"), {
       workerData: {
         fileId: file.id,
         inputPath: file.inputPath,
@@ -201,7 +201,11 @@ function runWorker(job, file, workerId) {
       },
     });
 
-    addLog(job, `Worker ${workerId} creado para ${file.name}`);
+    addLog(
+      job,
+      `Worker ${workerId} creado para ${file.name} (bytes=${file.originalBytes})`
+    );
+    addLog(job, `Worker ${workerId} inicio ${file.name}`);
     console.log(`[Main] Worker ${workerId} creado para ${file.name}`);
 
     worker.on("message", (msg) => {
@@ -217,7 +221,10 @@ function runWorker(job, file, workerId) {
         file.compressedBytes = msg.compressedBytes;
         file.ms = msg.ms;
 
-        addLog(job, `Worker ${workerId} termino ${file.name} en ${msg.ms} ms`);
+        addLog(
+          job,
+          `Worker ${workerId} termino ${file.name} en ${msg.ms} ms (bytes=${file.originalBytes}, compressed=${file.compressedBytes})`
+        );
         console.log(
           `[Main] Worker ${workerId} (threadId=${msg.threadId}) termino ${file.name} -> ${msg.ms} ms`
         );
